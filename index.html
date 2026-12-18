@@ -1158,6 +1158,33 @@
                   />
                 </sc-if>
 
+                <!-- NOM EN TEXTE : affiché tant que l'expérience n'a ni image ni logo -->
+                <sc-if
+                  value="{{ e.showName }}"
+                  hint-placeholder-val="{{ false }}"
+                >
+                  <div
+                    style="
+                      position: absolute;
+                      left: 0;
+                      right: 0;
+                      top: 0;
+                      bottom: 52px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      text-align: center;
+                      font-family: 'Bebas Neue', sans-serif;
+                      font-size: clamp(30px, 5vw, 68px);
+                      letter-spacing: 0.04em;
+                      line-height: 1;
+                      color: #fff;
+                    "
+                  >
+                    {{ e.company }}
+                  </div>
+                </sc-if>
+
                 <!-- BANDEAU DU BAS : bande plus foncée séparée par un fin trait, avec le poste et les dates -->
                 <div
                   style="
@@ -2126,7 +2153,8 @@
         //   logo  : logo pleine largeur ('' = rien) ; logoCenter: true pour le centrer verticalement.
         //   Toutes les images sont dans le dossier `Vignettes 2/`.
         experiences = [
-          { id: 'marathon', company: 'Marathon Studio', image: 'Vignettes 2/Principales - Pour Vous/marathon logo-etendu.jpg', logo: '', bg: '#d2687e' },
+          { id: 'helion', company: 'Helion Pictures', image: 'Vignettes 2/Principales - Pour Vous/helion-pictures.svg', logo: '', bg: '#000' },
+          { id: 'marathon', company: 'Marathon Studio', image: 'Vignettes 2/Principales - Pour Vous/marathon-studio.svg', logo: '', bg: '#d2687e' },
           { id: 'banijay', company: 'Banijay', image: 'Vignettes 2/Principales - Pour Vous/Banijay group-etendu.jpg', logo: '', bg: '#5a0033' },
           { id: 'tf1', company: 'TF1', image: 'Vignettes 2/Principales - Pour Vous/TF1-etendu.jpg', logo: '', bg: 'linear-gradient(90deg,#031b87,#3454c1 25%,#885798 50%,#b12c4b 75%,#91060d) top / 100% 50% no-repeat, linear-gradient(90deg,#000e73,#000d80 25%,#440653 50%,#95102d 75%,#870b09) bottom / 100% 50% no-repeat' },
         ];
@@ -2211,23 +2239,40 @@
               copy: 'Copier', copied: 'Copié ✓', call: 'Appeler', save: 'Enregistrer dans mes contacts',
             },
             fiches: {
+              helion: {
+                role: 'Assistant création & production IA', dates: 'Août 2026 – Aujourd’hui', city: 'Paris',
+                kw: ['Formats courts', 'Écriture', 'IA générative'],
+                bold: 'Assistant de Steven Bawol sur des projets de formats verticaux',
+                syn: 'Développement éditorial de contenus courts et verticaux, de la recherche au script, et conception d’un studio de production intégrant l’IA générative.',
+                genres: 'Développement éditorial · Formats courts · Écriture · IA générative',
+                dist: 'Steven Bawol (producteur), outils d’IA générative',
+                prog: 'Créatif · Curieux · Méthodique',
+                eps: [
+                  ['Formats courts et verticaux', 'Développement éditorial de contenus audiovisuels courts et verticaux.'],
+                  ['De la recherche au script', 'Recherche, sélection, structuration et gestion des informations en vue de leur adaptation en scripts.'],
+                  ['Écriture et narration', 'Travail sur les structures narratives et adaptation de l’écriture aux spécificités des formats courts.'],
+                  ['Studio de production', 'Développement d’un studio structurant les étapes créatives : recherches documentaires, écriture, découpage, références visuelles, création de personnages et génération audiovisuelle.'],
+                  ['Workflows et IA générative', 'Conception et automatisation de workflows de création ; élaboration de prompts et de méthodes garantissant la cohérence narrative et visuelle.'],
+                  ['Innovation et nouveaux outils', 'Accompagnement du producteur dans l’expérimentation et l’intégration de nouveaux outils de production audiovisuelle.'],
+                ],
+              },
               marathon: {
                 role: 'Assistant de production & développement', dates: 'Janv. 2026 – Juil. 2026', city: 'Paris',
                 kw: ['Développement', 'Production', 'Coordination'],
                 bold: 'Chargé de mission auprès de la productrice, présidente de la filiale',
                 syn: 'Lecture et analyse de projets films et séries, accueil des pitchs, montage de dossiers de financement et coordination de la production, assistance de la productrice (agenda, réunions, CR)',
                 genres: 'Développement · Production · Analyse éditoriale · Financement',
-                dist: 'Créateurs, auteurs, producteurs, agents, réalisateurs, diffuseurs, institutions (CNC, Région Grand Est), équipes techniques',
+                dist: 'Créateurs, auteurs, producteurs, agents, réalisateurs, diffuseurs, institutions (CNC, Régions), équipes techniques',
                 prog: 'Rigoureux · Réactif · Discret (informations confidentielles)',
                 eps: [
-                  ['Lecture et analyse éditoriale', "Lecture et analyse de scénarios, bibles, traitements et notes d'intention ; rédaction de fiches de lecture et de recommandations artistiques."],
+                  ['Lecture et analyse éditoriale', "Lecture et analyse de scénarios, bibles, traitements et notes d'intention et rédaction de fiches de lecture et de recommandations artistiques."],
                   ['Développement éditorial', 'Accompagnement des auteurs dans la structuration de leurs arcs narratifs ; suivi du développement de projets séries, unitaires et animation.'],
-                  ["Veille et sourcing d'adaptations", "Identification de nouveaux concepts et d'opportunités d'adaptation (IP) ; analyse du marché, des formats et de la diffusion ; recommandations aux diffuseurs."],
-                  ['Pipeline de développement', 'Centralisation des soumissions et des pitchs des créateurs, auteurs, producteurs et agents ; coordination des projets.'],
-                  ['Talents et partenaires', 'Recherche, sélection et coordination de talents et de partenaires artistiques ; échanges avec agents, diffuseurs, coproducteurs et équipes techniques.'],
-                  ['Dossiers de présentation et de financement', "Préparation de dossiers de présentation (synopsis, bibles, pitch decks) ; participation au montage de demandes d'aides CNC et Région Grand Est."],
+                  ["Veille et sourcing d'adaptations", "Identification de nouveaux concepts et d'opportunités d'adaptation (IP), analyse du marché, des formats et de la diffusion."],
+                  ['Pipeline de développement', 'Centralisation des soumissions et des pitchs des créateurs, auteurs, producteurs et agents et coordination des projets.'],
+                  ['Talents et partenaires', 'Recherche, sélection et coordination de talents et de partenaires artistiques, avec échanges auprès d’agents, diffuseurs, coproducteurs et équipes techniques.'],
+                  ['Dossiers de présentation et de financement', "Préparation de dossiers de présentation (synopsis, bibles, pitch decks) et montage de demandes d'aides CNC et des régions."],
                   ['Coordination de production et tournage', 'Coordination logistique de production (planning, budget, préproduction) ; gestion des sujets opérationnels au tournage et des journées presse.'],
-                  ['Agenda, réunions et pitchs', "Gestion de l'agenda, des déplacements et des événements de la productrice ; préparation des réunions et des pitchs (notes de synthèse, comptes rendus) ; suivi des projets."],
+                  ['Agenda, réunions et pitchs', "Gestion de l'agenda, des déplacements et des événements de la productrice : préparation des réunions et des pitchs (notes de synthèse, comptes rendus), suivi des projets."],
                 ],
               },
               banijay: {
@@ -2256,11 +2301,11 @@
                 dist: 'Équipes éditoriales, marketing éditorial, CRM, social media, publicité, produit, équipes techniques, direction',
                 prog: 'Analytique · Pédagogue · Orienté résultats',
                 eps: [
-                  ['Pilotage transverse', 'Projets digitaux menés avec les équipes éditoriales, marketing, CRM, social media, publicité et produit.'],
-                  ['KPI et tableaux de bord', 'Définition et suivi des KPI ; création de tableaux de bord et automatisation des reportings (Tableau).'],
-                  ['Performance TF1+ / MYTF1', 'Suivi des contenus et des usages ; recommandations sur la mise en avant des programmes.'],
-                  ['Applications et plateforme', 'Pilotage de TF1 Info et MYTF1 ; mise en place de TF1+ avec produit et tech ; ateliers métiers, User Stories (Jira, Confluence).'],
-                  ["Analyse d'audience et optimisation", "Analyse des parcours utilisateurs et des audiences ; pilotage d'A/B tests et de démarches d'optimisation (CRO) ; suivi de l'acquisition et de la fidélisation via les campagnes CRM."],
+                  ['Pilotage transverse', 'Pilotage des projets digitaux menés avec les équipes éditoriales, marketing, CRM, social media, publicité et produit.'],
+                  ['KPI et tableaux de bord', 'Définition et suivi des KPI, création de tableaux de bord et automatisation des reportings (Tableau).'],
+                  ['Performance TF1+ / MYTF1', 'Suivi des contenus et des usages et recommandations sur la mise en avant des programmes.'],
+                  ['Applications et plateforme', 'Pilotage de TF1 Info et MYTF1, participation au lancement de TF1+ avec les équipes produit et tech, et animation d’ateliers métiers et de User Stories (Jira, Confluence).'],
+                  ["Analyse d'audience et optimisation", 'Analyse des parcours utilisateurs et des audiences, avec pilotage de tests A/B et de démarches d’optimisation (CRO) ainsi que suivi de l’acquisition et de la fidélisation via les campagnes CRM.'],
                 ],
               },
               oppizi: {
@@ -2281,7 +2326,7 @@
               equancy: {
                 role: 'Consultant Digital Marketing et Web Analytics', dates: 'Juil. 2021 – Déc. 2021', city: 'Paris',
                 kw: ['Web analytics', 'Mesure de performance', 'Conseil'],
-                bold: 'Transformer les données marketing en recommandations opérationnelles',
+                bold: 'Transformer la data en recommandations marketing opérationnelles',
                 syn: 'Mission de conseil sur la mesure de la performance digitale : stratégie de mesure, analyse marketing, média et CRM, recommandations aux clients et coordination des prestataires.',
                 genres: 'Web Analytics · KPI · Reporting · Tracking',
                 dist: 'Clients, agences digitales et médias, équipes internes (data, BI)',
@@ -2359,7 +2404,7 @@
               bio: 'Perfil centrado en el desarrollo y la producción audiovisual, con experiencia en análisis editorial, seguimiento de proyectos y acompañamiento de producciones. Me muevo con soltura detectando proyectos, analizando contenidos y coordinando cada fase del desarrollo y la producción.',
               collab: 'Trabajemos juntos', contact: 'Contacto',
               rowExp: 'Novedades', rowForm: 'Top 5: mi formación', rowPep: 'Quizá te interese',
-              collKicker: 'Colección', collTitle: 'Trabajos de estudiante', bonus: 'Extras',
+              collKicker: 'Colección', collTitle: 'Extras de estudiante', bonus: 'Extras',
               tabs: { langues: 'Idiomas', competences: 'Competencias', autres: 'Otros' },
               next: 'Siguiente', city: 'París, Francia',
               open: 'Ver ficha', close: 'Cerrar', genres: 'Géneros', dist: 'Reparto', prog: 'Este título es', episodes: 'Episodios', colon: ': ',
@@ -2367,23 +2412,40 @@
               copy: 'Copiar', copied: 'Copiado ✓', call: 'Llamar', save: 'Guardar en mis contactos',
             },
             fiches: {
+              helion: {
+                role: 'Asistente de creación y producción con IA', dates: 'Ago. 2026 – Actualidad', city: 'París',
+                kw: ['Formatos cortos', 'Escritura', 'IA generativa'],
+                bold: 'Asistente de Steven Bawol en proyectos de formato vertical',
+                syn: 'Desarrollo editorial de contenidos cortos y verticales, de la investigación al guion, y diseño de un estudio de producción que integra la IA generativa.',
+                genres: 'Desarrollo editorial · Formatos cortos · Escritura · IA generativa',
+                dist: 'Steven Bawol (productor), herramientas de IA generativa',
+                prog: 'Creativo · Curioso · Metódico',
+                eps: [
+                  ['Formatos cortos y verticales', 'Desarrollo editorial de contenidos audiovisuales cortos y verticales.'],
+                  ['De la investigación al guion', 'Búsqueda, selección, estructuración y gestión de la información para adaptarla a guiones.'],
+                  ['Escritura y narración', 'Trabajo sobre las estructuras narrativas y adaptación de la escritura a las particularidades de los formatos cortos.'],
+                  ['Estudio de producción', 'Desarrollo de un estudio que estructura las etapas creativas: investigación documental, escritura, desglose de escenas, referencias visuales, creación de personajes y generación audiovisual.'],
+                  ['Flujos de trabajo e IA generativa', 'Diseño y automatización de flujos de trabajo creativos; elaboración de prompts y métodos que garantizan la coherencia narrativa y visual.'],
+                  ['Innovación y nuevas herramientas', 'Acompañamiento al productor en la experimentación e integración de nuevas herramientas de producción audiovisual.'],
+                ],
+              },
               marathon: {
                 role: 'Asistente de producción y desarrollo', dates: 'Ene. 2026 – Jul. 2026', city: 'París',
                 kw: ['Desarrollo', 'Producción', 'Coordinación'],
                 bold: 'Mano derecha de la productora, presidenta de la filial',
                 syn: 'Lectura y análisis de proyectos de cine y series, recepción de pitches, preparación de dosieres de financiación y coordinación de la producción, además de asistencia directa a la productora (agenda, reuniones, actas)',
                 genres: 'Desarrollo · Producción · Análisis editorial · Financiación',
-                dist: 'Creadores, guionistas, productores, agentes, directores, cadenas y plataformas, instituciones (CNC, Región Grand Est), equipos técnicos',
+                dist: 'Creadores, guionistas, productores, agentes, directores, cadenas y plataformas, instituciones (CNC, regiones), equipos técnicos',
                 prog: 'Riguroso · Resolutivo · Discreto (información confidencial)',
                 eps: [
-                  ['Lectura y análisis editorial', 'Lectura y análisis de guiones, biblias, tratamientos y notas de intención; redacción de informes de lectura y recomendaciones artísticas.'],
+                  ['Lectura y análisis editorial', 'Lectura y análisis de guiones, biblias, tratamientos y notas de intención y redacción de informes de lectura y recomendaciones artísticas.'],
                   ['Desarrollo editorial', 'Acompañamiento a los guionistas en la construcción de sus arcos narrativos; seguimiento del desarrollo de series, TV movies y proyectos de animación.'],
-                  ['Búsqueda de adaptaciones', 'Detección de nuevos conceptos y oportunidades de adaptación (IP); análisis del mercado, los formatos y la distribución; recomendaciones a cadenas y plataformas.'],
-                  ['Pipeline de desarrollo', 'Centralización de las propuestas y pitches de creadores, guionistas, productores y agentes; coordinación de los proyectos.'],
-                  ['Talento y socios', 'Búsqueda, selección y coordinación de talento y socios artísticos; contacto con agentes, cadenas, coproductores y equipos técnicos.'],
-                  ['Dosieres de presentación y financiación', 'Preparación de dosieres de presentación (sinopsis, biblias, pitch decks); participación en las solicitudes de ayudas al CNC y a la Región Grand Est.'],
+                  ['Búsqueda de adaptaciones', 'Detección de nuevos conceptos y oportunidades de adaptación (IP), análisis del mercado, los formatos y la distribución.'],
+                  ['Pipeline de desarrollo', 'Centralización de las propuestas y pitches de creadores, guionistas, productores y agentes y coordinación de los proyectos.'],
+                  ['Talento y socios', 'Búsqueda, selección y coordinación de talento y socios artísticos, con contacto con agentes, cadenas, coproductores y equipos técnicos.'],
+                  ['Dosieres de presentación y financiación', 'Preparación de dosieres de presentación (sinopsis, biblias, pitch decks) y solicitudes de ayudas al CNC y a las regiones.'],
                   ['Coordinación de producción y rodaje', 'Coordinación logística de la producción (plan de trabajo, presupuesto, preproducción); gestión de la operativa en rodaje y de las jornadas de prensa.'],
-                  ['Agenda, reuniones y pitches', 'Gestión de la agenda, los viajes y los eventos de la productora; preparación de reuniones y pitches (notas de síntesis, actas); seguimiento de los proyectos.'],
+                  ['Agenda, reuniones y pitches', 'Gestión de la agenda, los viajes y los eventos de la productora: preparación de reuniones y pitches (notas de síntesis, actas), seguimiento de los proyectos.'],
                 ],
               },
               banijay: {
@@ -2395,7 +2457,7 @@
                 dist: 'Dirección de IP / Formatos / Book IP, equipo editorial de ficción, filiales francesas e internacionales, autores, guionistas, agentes, editoriales, Market Research, Banijay Rights, PR',
                 prog: 'Curioso · Metódico · Autónomo',
                 eps: [
-                  ['Scouting de IP y formatos', 'Detección de series, novelas y conceptos en distintos territorios, valorando su potencial creativo y comercial.'],
+                  ['Scouting de IP y formatos', 'Búsqueda de series, novelas y conceptos en distintos territorios, valorando su potencial creativo y comercial.'],
                   ['Lectura de obras literarias', 'Lectura de obras y manuscritos, redacción de informes de lectura y valoración de su potencial audiovisual y de los derechos de adaptación.'],
                   ['Análisis de mercado', 'Elaboración de benchmarks, notas estratégicas y herramientas de seguimiento de tendencias y competencia.'],
                   ['Circulación de IP', 'Coordinación del intercambio de IP entre las distintas filiales francesas e internacionales del grupo.'],
@@ -2412,11 +2474,11 @@
                 dist: 'Equipos editoriales, marketing de contenidos, CRM, redes sociales, publicidad, producto, equipos técnicos, dirección',
                 prog: 'Analítico · Didáctico · Orientado a resultados',
                 eps: [
-                  ['Gestión transversal', 'Proyectos digitales liderados junto a los equipos editoriales, de marketing, CRM, redes sociales, publicidad y producto.'],
-                  ['KPI y dashboards', 'Definición y seguimiento de KPI; creación de dashboards y automatización de informes (Tableau).'],
-                  ['Rendimiento de TF1+ / MYTF1', 'Seguimiento de contenidos y hábitos de uso; recomendaciones sobre qué programas destacar.'],
-                  ['Aplicaciones y plataforma', 'Gestión de TF1 Info y MYTF1; lanzamiento de TF1+ con los equipos de producto y tecnología; talleres con negocio, user stories (Jira, Confluence).'],
-                  ['Análisis de audiencia y optimización', 'Análisis de audiencias y recorridos de usuario; gestión de tests A/B y de acciones de optimización (CRO); seguimiento de la captación y la fidelización mediante campañas de CRM.'],
+                  ['Gestión transversal', 'Gestión de proyectos digitales junto a los equipos editoriales, de marketing, CRM, redes sociales, publicidad y producto.'],
+                  ['KPI y dashboards', 'Definición y seguimiento de KPI, creación de dashboards y automatización de informes (Tableau).'],
+                  ['Rendimiento de TF1+ / MYTF1', 'Seguimiento de contenidos y hábitos de uso y recomendaciones sobre qué programas destacar.'],
+                  ['Aplicaciones y plataforma', 'Gestión de TF1 Info y MYTF1, participación en el lanzamiento de TF1+ con los equipos de producto y tecnología, y dinamización de talleres con los equipos de negocio y de user stories (Jira, Confluence).'],
+                  ['Análisis de audiencia y optimización', 'Análisis de los recorridos de usuario y de las audiencias, con gestión de tests A/B y de acciones de optimización (CRO), así como seguimiento de la captación y la fidelización mediante campañas CRM.'],
                 ],
               },
               oppizi: {
@@ -2437,7 +2499,7 @@
               equancy: {
                 role: 'Consultor de Marketing Digital y Analítica Web', dates: 'Jul. 2021 – Dic. 2021', city: 'París',
                 kw: ['Analítica web', 'Medición del rendimiento', 'Consultoría'],
-                bold: 'Convertir los datos de marketing en recomendaciones accionables',
+                bold: 'Convertir los datos en recomendaciones de marketing accionables',
                 syn: 'Consultoría en medición del rendimiento digital: estrategia de medición, análisis de marketing, medios y CRM, recomendaciones a clientes y coordinación de proveedores.',
                 genres: 'Analítica web · KPI · Reporting · Tracking',
                 dist: 'Clientes, agencias digitales y de medios, equipos internos (datos, BI)',
@@ -2514,7 +2576,7 @@
               browse: 'Browse', badge: 'Available now', title: 'Production & Development Coordinator',
               bio: 'Film and TV development and production professional with hands-on experience in script and editorial analysis, project tracking and production support. Skilled at spotting promising projects, assessing content and steering each stage from development through production.',
               collab: 'Let’s work together', contact: 'Contact',
-              rowExp: 'New Releases', rowForm: 'Top 5 in Education', rowPep: 'You Might Also Like',
+              rowExp: 'New Releases', rowForm: 'Top 5 in Education', rowPep: 'You might also like',
               collKicker: 'Collection', collTitle: 'Student Jobs', bonus: 'Bonus',
               tabs: { langues: 'Languages', competences: 'Skills', autres: 'More' },
               next: 'Next', city: 'Paris, France',
@@ -2523,23 +2585,40 @@
               copy: 'Copy', copied: 'Copied ✓', call: 'Call', save: 'Add to contacts',
             },
             fiches: {
+              helion: {
+                role: 'Creative & AI Production Assistant', dates: 'Aug 2026 – Present', city: 'Paris',
+                kw: ['Short-form', 'Writing', 'Generative AI'],
+                bold: 'Assistant to Steven Bawol on vertical-format projects',
+                syn: 'Editorial development of short-form and vertical content, from research to script, and design of a production studio that integrates generative AI.',
+                genres: 'Editorial development · Short-form · Writing · Generative AI',
+                dist: 'Steven Bawol (producer), generative AI tools',
+                prog: 'Creative · Curious · Methodical',
+                eps: [
+                  ['Short-form & vertical content', 'Developing editorial content for short-form and vertical video.'],
+                  ['From research to script', 'Researching, selecting, structuring and managing information for adaptation into scripts.'],
+                  ['Writing & storytelling', 'Working on narrative structure and adapting the writing to the demands of short formats.'],
+                  ['Production studio', 'Developing a studio that structures each creative stage: background research, writing, scene breakdowns, visual references, character creation and video generation.'],
+                  ['Workflows & generative AI', 'Designing and automating creative workflows; writing prompts and methods that keep story and visuals consistent.'],
+                  ['Innovation & new tools', 'Supporting the producer in testing and adopting new audiovisual production tools.'],
+                ],
+              },
               marathon: {
                 role: 'Production & Development Assistant', dates: 'Jan 2026 – Jul 2026', city: 'Paris',
                 kw: ['Development', 'Production', 'Coordination'],
                 bold: 'Right hand to the producer heading the subsidiary',
                 syn: 'Reading and assessing film and series projects, taking pitches, putting together funding applications and coordinating production, while supporting the producer day to day (schedule, meetings, minutes)',
                 genres: 'Development · Production · Script analysis · Financing',
-                dist: 'Creators, writers, producers, agents, directors, broadcasters and streamers, public funders (CNC, Grand Est Region), crew',
+                dist: 'Creators, writers, producers, agents, directors, broadcasters and streamers, public funders (CNC, regions), crew',
                 prog: 'Thorough · Responsive · Discreet (confidential information)',
                 eps: [
-                  ['Script reading & analysis', 'Reading and analysing scripts, series bibles, treatments and statements of intent; writing coverage and creative recommendations.'],
+                  ['Script reading & analysis', 'Reading and analysing scripts, series bibles, treatments and statements of intent and writing coverage and creative recommendations.'],
                   ['Creative development', 'Helping writers shape their story arcs; tracking the development of series, single dramas and animation projects.'],
-                  ['Scouting adaptations', 'Spotting new concepts and adaptation opportunities (IP); analysing the market, formats and distribution; making recommendations to broadcasters.'],
-                  ['Development slate', 'Managing incoming submissions and pitches from creators, writers, producers and agents; coordinating projects.'],
-                  ['Talent & partners', 'Finding, selecting and coordinating talent and creative partners; liaising with agents, broadcasters, co-producers and crew.'],
-                  ['Pitch materials & funding applications', 'Preparing pitch materials (synopses, bibles, pitch decks); helping put together funding applications to the CNC and the Grand Est Region.'],
+                  ['Scouting adaptations', 'Spotting new concepts and adaptation opportunities (IP), analysing the market, formats and distribution.'],
+                  ['Development slate', 'Managing incoming submissions and pitches from creators, writers, producers and agents and coordinating projects.'],
+                  ['Talent & partners', 'Finding, selecting and coordinating talent and creative partners, while liaising with agents, broadcasters, co-producers and crew.'],
+                  ['Pitch materials & funding applications', 'Preparing pitch materials (synopses, bibles, pitch decks) and putting together funding applications to the CNC and the regions.'],
                   ['Production & shoot coordination', 'Coordinating production logistics (schedule, budget, pre-production); handling on-set operations and press days.'],
-                  ['Schedule, meetings & pitches', 'Managing the producer’s diary, travel and events; preparing meetings and pitches (briefing notes, minutes); following up on projects.'],
+                  ['Schedule, meetings & pitches', 'Managing the producer’s diary, travel and events: preparing meetings and pitches (briefing notes, minutes), following up on projects.'],
                 ],
               },
               banijay: {
@@ -2568,11 +2647,11 @@
                 dist: 'Editorial teams, content marketing, CRM, social media, ad sales, product, tech teams, senior management',
                 prog: 'Analytical · Clear communicator · Results-driven',
                 eps: [
-                  ['Cross-team leadership', 'Digital projects run with editorial, marketing, CRM, social media, ad sales and product teams.'],
-                  ['KPIs & dashboards', 'Defining and tracking KPIs; building dashboards and automating reports (Tableau).'],
-                  ['TF1+ / MYTF1 performance', 'Monitoring content and viewing habits; advising on which shows to feature.'],
-                  ['Apps & platform', 'Managing the TF1 Info and MYTF1 apps; launching TF1+ with product and tech; stakeholder workshops, user stories (Jira, Confluence).'],
-                  ['Audience analysis & optimisation', 'Analysing audiences and user journeys; running A/B tests and conversion optimisation (CRO); tracking acquisition and retention through CRM campaigns.'],
+                  ['Cross-team leadership', 'Leading digital projects with editorial, marketing, CRM, social media, ad sales and product teams.'],
+                  ['KPIs & dashboards', 'Defining and tracking KPIs, building dashboards and automating reports (Tableau).'],
+                  ['TF1+ / MYTF1 performance', 'Monitoring content and viewing habits and advising on which shows to feature.'],
+                  ['Apps & platform', 'Managing TF1 Info and MYTF1, contributing to the launch of TF1+ with product and tech teams, and leading stakeholder workshops and user stories (Jira, Confluence).'],
+                  ['Audience analysis & optimisation', 'Analysing user journeys and audiences, running A/B tests and conversion optimisation (CRO), and tracking acquisition and retention through CRM campaigns.'],
                 ],
               },
               oppizi: {
@@ -2593,7 +2672,7 @@
               equancy: {
                 role: 'Digital Marketing & Web Analytics Consultant', dates: 'Jul 2021 – Dec 2021', city: 'Paris',
                 kw: ['Web analytics', 'Performance measurement', 'Consulting'],
-                bold: 'Turning marketing data into actionable recommendations',
+                bold: 'Turning data into actionable marketing recommendations',
                 syn: 'Consulting on digital performance measurement: measurement strategy, marketing, media and CRM analysis, client recommendations and vendor coordination.',
                 genres: 'Web analytics · KPIs · Reporting · Tracking',
                 dist: 'Clients, digital and media agencies, in-house teams (data, BI)',
